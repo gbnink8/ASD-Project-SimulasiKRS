@@ -137,8 +137,8 @@ Jalankan perintah berikut dari folder utama project:
 - [x] Implementasi model data
 - [x] Implementasi DataLoader
 - [x] Testing pembacaan data
-- [ ] Implementasi Graph
-- [ ] Implementasi algoritma rekomendasi
-- [ ] Integrasi program
-- [ ] Testing keseluruhan
+- [x] Implementasi Graph
+- [x] Implementasi algoritma rekomendasi
+- [x] Integrasi program
+- [x] Testing keseluruhan
 - [ ] Penyusunan laporan
