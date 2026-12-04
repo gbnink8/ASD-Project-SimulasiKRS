@@ -1,25 +1,71 @@
 
-# Simulasi Rekomendasi KRS
+# Sistem Rekomendasi Pengambilan Kartu Rencana Studi (KRS)
 
-Project akhir mata kuliah Algoritma dan Struktur Data (ASD).
+Proyek 2 Mata Kuliah Algoritma dan Struktur Data  
+Fakultas Ilmu Komputer, Universitas Brawijaya  
+2026
 
-## Deskripsi Project
+## Anggota Kelompok
 
-Program simulasi rekomendasi KRS untuk menentukan mata kuliah
-yang dapat diambil mahasiswa pada semester berikutnya berdasarkan
-riwayat kelulusan, semester penawaran, dan prasyarat mata kuliah.
+| Nama | NIM |
+|---|---|
+| Pristian Yhayhan Fazira | 255150701111040 |
+| Chielstanayfa Aqiela | 255150707111073 |
+| Gabriela Bening Kumala | 255150707111083 |
+
+## Deskripsi Program
+
+Sistem Rekomendasi Pengambilan KRS merupakan program berbasis Java yang membantu mahasiswa menentukan mata kuliah yang dapat diambil pada semester berikutnya berdasarkan riwayat kelulusan, semester penawaran, dan kelengkapan prasyarat mata kuliah.
+
+Program mengimplementasikan struktur data Graph secara manual tanpa menggunakan library struktur data Graph bawaan Java.
+
+## Fitur Program
+
+- Pembacaan data mata kuliah dan prasyarat dari file CSV.
+- Pembacaan riwayat kelulusan mahasiswa dari file TXT.
+- Menu interaktif untuk memilih data mahasiswa.
+- Pemeriksaan kesesuaian semester penawaran.
+- Pemeriksaan prasyarat langsung dan tidak langsung.
+- Rekomendasi mata kuliah yang dapat diambil.
+- Informasi mata kuliah yang belum dapat diambil beserta alasannya.
+- Perhitungan total SKS rekomendasi.
+- Validasi masukan menu.
 
 ## Struktur Data
 
-- Directed Graph (Graf Berarah)
-- Adjacency List
-- Singly Linked List
-- Array
+| Struktur Data | Implementasi |
+|---|---|
+| Directed Graph | Merepresentasikan hubungan prasyarat antar mata kuliah. |
+| Adjacency List | Menyimpan hubungan antar vertex menggunakan linked list yang dibuat secara manual. |
+| Array | Menyimpan data mata kuliah, vertex, riwayat kelulusan, dan hasil rekomendasi. |
 
-Struktur data graph dan linked list diimplementasikan secara
-manual tanpa menggunakan Java Collections atau library graph.
+Setiap mata kuliah direpresentasikan sebagai vertex, sedangkan hubungan prasyarat direpresentasikan sebagai edge berarah dari mata kuliah menuju prasyaratnya.
 
-## Struktur Folder
+Contoh hubungan prasyarat:
+
+    DAA → ASD → PLAN → PDAS
+
+## Algoritma
+
+### Depth First Search (DFS)
+
+DFS digunakan untuk menelusuri seluruh prasyarat mata kuliah, baik langsung maupun tidak langsung. Array visited digunakan untuk mencegah kunjungan berulang terhadap vertex yang sama.
+
+### Linear Search
+
+Linear Search digunakan untuk mencari vertex berdasarkan kode mata kuliah dan memeriksa riwayat kelulusan mahasiswa.
+
+### Algoritma Rekomendasi KRS
+
+1. Mengambil seluruh data mata kuliah.
+2. Melewati mata kuliah yang sudah lulus.
+3. Memeriksa kesesuaian semester penawaran.
+4. Menelusuri seluruh prasyarat menggunakan DFS.
+5. Memeriksa kelulusan setiap prasyarat.
+6. Mengelompokkan mata kuliah berdasarkan kelayakan pengambilan.
+7. Menampilkan hasil rekomendasi, alasan, dan total SKS.
+
+## Struktur Repository
 
     ASD-Project-SimulasiKRS/
     ├── data/
@@ -30,115 +76,77 @@ manual tanpa menggunakan Java Collections atau library graph.
     │   └── mhs_03.txt
     ├── docs/
     ├── src/
+    │   ├── MataKuliah.java
+    │   ├── Mahasiswa.java
     │   ├── DataLoader.java
+    │   ├── Vertex.java
     │   ├── Edge.java
     │   ├── Graph.java
-    │   ├── Mahasiswa.java
-    │   ├── Main.java
-    │   ├── MataKuliah.java
     │   ├── RekomendasiKRS.java
-    │   └── Vertex.java
+    │   └── Main.java
     ├── .gitignore
     └── README.md
 
-## Pembagian Tugas
+## Penjelasan Class
 
-### Anggota 1 - Model dan Pengolahan Data
-
-File:
-- MataKuliah.java
-- Mahasiswa.java
-- DataLoader.java
-
-Tugas:
-- Setup repository dan struktur project.
-- Membuat model mata kuliah dan mahasiswa.
-- Membaca file CSV dan TXT.
-- Melakukan pengujian pembacaan data.
-- Finalisasi laporan.
-
-### Anggota 2 - Implementasi Struktur Data
-
-File:
-- Vertex.java
-- Edge.java
-- Graph.java
-
-Tugas:
-- Implementasi directed graph menggunakan adjacency list.
-- Membuat linked list prasyarat secara manual.
-- Implementasi penambahan dan pencarian vertex.
-- Implementasi penambahan edge.
-- Mengambil daftar mata kuliah dan prasyarat.
-
-Clue:
-- Vertex menyimpan objek MataKuliah dan firstEdge.
-- Edge menyimpan vertex tujuan dan referensi next.
-- Graph menyimpan kumpulan vertex dalam array.
-- Arah edge adalah mata kuliah menuju prasyaratnya.
-- Jika tidak ada prasyarat, kembalikan array kosong.
-
-### Anggota 3 - Algoritma Rekomendasi dan Program Utama
-
-File:
-- RekomendasiKRS.java
-- Main.java
-
-Tugas:
-- Menghubungkan DataLoader dengan Graph.
-- Menentukan mata kuliah yang dapat diambil.
-- Mengecek kesesuaian semester dan riwayat kelulusan.
-- Mengecek seluruh prasyarat mata kuliah.
-- Menampilkan hasil rekomendasi beserta alasannya.
-
-Clue:
-- Gunakan method yang sudah tersedia pada DataLoader dan Graph.
-- Gunakan sudahLulus() untuk mengecek riwayat kelulusan.
-- Lewati mata kuliah yang sudah lulus.
-- Perhatikan jenis semester ganjil, genap, dan keduanya.
-- Mata kuliah dapat diambil jika ditawarkan pada semester
-  berikutnya dan seluruh prasyaratnya sudah lulus.
-- Urutan kolom prasyarat.csv adalah prasyarat, mata kuliah.
-- Gunakan graph.addEdge(p[1], p[0]) saat memasukkan edge.
-
-## Ketentuan Coding
-
-- Tidak menggunakan ArrayList, LinkedList bawaan, HashMap,
-  HashSet, TreeMap, TreeSet, atau library graph.
-- Gunakan array dan struktur data buatan sendiri.
-- Jangan mengubah nama method, parameter, atau return type
-  yang sudah disepakati tanpa koordinasi.
-- Lakukan commit secara berkala sesuai progress masing-masing.
-- Lakukan testing sebelum push ke repository.
-
-## Pembagian Laporan
-
-Laporan dibuat dalam format PDF maksimal 3 halaman.
-
-- Anggota 1: gambaran sistem dan pengolahan data.
-- Anggota 2: detail struktur data yang digunakan.
-- Anggota 3: detail algoritma yang digunakan.
-- Seluruh anggota: pengujian dan evaluasi.
-- Anggota 1: penggabungan dan finalisasi laporan.
-
-Laporan akhir disimpan dalam folder docs/.
+| Class | Fungsi |
+|---|---|
+| MataKuliah | Menyimpan informasi mata kuliah. |
+| Mahasiswa | Menyimpan semester berikutnya dan riwayat kelulusan. |
+| DataLoader | Membaca dan mengolah data masukan. |
+| Vertex | Merepresentasikan simpul pada Graph. |
+| Edge | Merepresentasikan hubungan prasyarat antar vertex. |
+| Graph | Mengelola vertex, edge, dan penelusuran prasyarat menggunakan DFS. |
+| RekomendasiKRS | Memproses dan menampilkan hasil rekomendasi. |
+| Main | Mengintegrasikan seluruh class dan menjalankan menu interaktif. |
 
 ## Cara Menjalankan Program
 
-Jalankan perintah berikut dari folder utama project:
+Pastikan Java Development Kit (JDK) telah terpasang.
 
-    javac -d out src/*.java
-    java -cp out Main
+Jalankan perintah berikut melalui terminal pada folder utama project:
 
-## Progress
+```bash
+javac -d out src/*.java
+java -cp out Main
+```
 
-- [x] Setup repository
-- [x] Persiapan file data
-- [x] Implementasi model data
-- [x] Implementasi DataLoader
-- [x] Testing pembacaan data
-- [x] Implementasi Graph
-- [x] Implementasi algoritma rekomendasi
-- [x] Integrasi program
-- [x] Testing keseluruhan
-- [ ] Penyusunan laporan
+Pilih menu 1, 2, atau 3 untuk menampilkan rekomendasi KRS
+mahasiswa, dan pilih 0 untuk keluar dari program.
+
+### 4. Pilih data mahasiswa
+
+    ================================
+         SIMULASI KRS MAHASISWA
+    ================================
+    1. Mahasiswa 01
+    2. Mahasiswa 02
+    3. Mahasiswa 03
+    0. Keluar
+
+## Hasil Pengujian
+
+Program diuji menggunakan 37 data mata kuliah, 19 hubungan prasyarat, dan tiga berkas data mahasiswa.
+
+| Data Mahasiswa | Semester | MK Bisa Diambil | MK Belum Bisa Diambil | Total SKS |
+| mhs_01.txt | Genap | 12 | 4 | 36 |
+| mhs_02.txt | Ganjil | 5 | 6 | 18 |
+| mhs_03.txt | Ganjil | 9 | 0 | 28 |
+
+Pengujian juga dilakukan terhadap pemilihan data mahasiswa, masukan tidak valid, dan perintah keluar.
+
+Total SKS merupakan akumulasi SKS seluruh mata kuliah yang memenuhi kriteria rekomendasi, bukan batas maksimum pengambilan KRS.
+
+## Kontribusi Anggota
+
+| Anggota | Kontribusi |
+|---|---|
+| Pristian Yhayhan Fazira | Implementasi algoritma rekomendasi KRS, pemeriksaan kelulusan, kesesuaian semester, kelengkapan prasyarat, dan program utama versi awal. |
+| Chielstanayfa Aqiela | Implementasi Directed Graph dan Adjacency List melalui class Vertex, Edge, dan Graph, serta pengelolaan hubungan prasyarat. |
+| Gabriela Bening Kumala | Implementasi MataKuliah, Mahasiswa, DataLoader, algoritma DFS, menu interaktif, integrasi program, dan pengujian akhir. |
+
+Penyusunan laporan dan dokumentasi dilakukan secara bersama-sama sesuai dengan pembagian tugas masing-masing anggota.
+
+## Dokumentasi
+
+Laporan proyek disimpan pada folder [docs](./docs).
