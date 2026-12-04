@@ -11,8 +11,6 @@ public class RekomendasiKRS {
             return;
         }
 
-        // Lewati mata kuliah yang sudah lulus
-
         // Cek kesesuaian semester (ganjil, genap, atau keduanya)
         String semesterBerikutnya = mahasiswa.getSemesterBerikutnya().trim();
         MataKuliah[] daftarMKYangBisaDiambil = new MataKuliah[daftarMK.length];
@@ -42,6 +40,7 @@ public class RekomendasiKRS {
             if (!semesterSesuai){
                 continue;
             }
+
         // Cek apakah seluruh prasyarat sudah lulus
         MataKuliah[] daftarPrasyarat = graph.getPrasyarat(mk.getKode());
         if (daftarPrasyarat == null){
@@ -89,6 +88,7 @@ public class RekomendasiKRS {
                         + " (" + mataKuliahBisa.getSks() + " SKS)");
             }
         }
+
         // Tampilkan daftar MK yang belum bisa diambil
         // beserta prasyarat yang belum lulus
         System.out.println("\nMATA KULIAH BELUM BISA DIAMBIL:");

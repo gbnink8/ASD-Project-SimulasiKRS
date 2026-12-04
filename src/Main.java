@@ -23,7 +23,7 @@ public class Main {
                 graph.addEdge(p[1], p[0]);
             }
         // Tentukan file mahasiswa yang ingin diuji
-            String fileMahasiswa = "data/mhs_01.txt";
+            String fileMahasiswa = "data/mhs_03.txt";
         // Baca data mahasiswa menggunakan DataLoader
             Mahasiswa mahasiswa = DataLoader.loadMahasiswa(fileMahasiswa);
         // Panggil method tampilkanRekomendasi()
