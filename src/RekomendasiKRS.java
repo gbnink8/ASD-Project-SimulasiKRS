@@ -3,15 +3,13 @@ public class RekomendasiKRS {
     public static void tampilkanRekomendasi(
         Graph graph, Mahasiswa mahasiswa
     ) {
-        // Ambil seluruh mata kuliah dari graph
         MataKuliah[] daftarMK = graph.getAllMataKuliah();
 
-        if(daftarMK ==null){
+        if (daftarMK == null) {
             System.out.println("Daftar mata kuliah belum tersedia.");
             return;
         }
 
-        // Cek kesesuaian semester (ganjil, genap, atau keduanya)
         String semesterBerikutnya = mahasiswa.getSemesterBerikutnya().trim();
         MataKuliah[] daftarMKYangBisaDiambil = new MataKuliah[daftarMK.length];
         MataKuliah[] daftarMKYangBelumBisaDiambil = new MataKuliah[daftarMK.length];
@@ -28,59 +26,56 @@ public class RekomendasiKRS {
                 continue;
             }
 
-            // Lewati mata kuliah yang sudah lulus
             if (mahasiswa.sudahLulus(mk.getKode())) {
                 continue;
             }
 
-            // Cek kesesuaian semester
             String jenisSemester = mk.getJenisSemester().trim();
-           
+
             boolean semesterSesuai = jenisSemester.equalsIgnoreCase("KEDUA") || jenisSemester.equalsIgnoreCase("KEDUANYA") || jenisSemester.equalsIgnoreCase(semesterBerikutnya);
-            if (!semesterSesuai){
+            if (!semesterSesuai) {
                 continue;
             }
 
-        // Cek apakah seluruh prasyarat sudah lulus
-        MataKuliah[] daftarPrasyarat = graph.getSemuaPrasyarat(mk.getKode());
-        if (daftarPrasyarat == null){
-            System.out.println("Daftar prasyarat  " + mk.getKode() + " belum tersedia.");
-            return;
-        }
-        String prasyaratBelumLulus = "";
-        int jumlahPrasyaratBelumLulus = 0;
-
-        for(int j = 0; j < daftarPrasyarat.length; j++){
-            MataKuliah prasyarat = daftarPrasyarat[j];
-            if(prasyarat == null){
-                continue;
+            MataKuliah[] daftarPrasyarat = graph.getSemuaPrasyarat(mk.getKode());
+            if (daftarPrasyarat == null) {
+                System.out.println("Daftar prasyarat  " + mk.getKode() + " belum tersedia.");
+                return;
             }
-            if(!mahasiswa.sudahLulus(prasyarat.getKode())){
-                if(jumlahPrasyaratBelumLulus > 0){
-                    prasyaratBelumLulus += ", ";
+            String prasyaratBelumLulus = "";
+            int jumlahPrasyaratBelumLulus = 0;
+
+            for (int j = 0; j < daftarPrasyarat.length; j++) {
+                MataKuliah prasyarat = daftarPrasyarat[j];
+                if (prasyarat == null) {
+                    continue;
                 }
-                prasyaratBelumLulus += prasyarat.getKode()+ " - " + prasyarat.getNama();
-                jumlahPrasyaratBelumLulus++;
+                if (!mahasiswa.sudahLulus(prasyarat.getKode())) {
+                    if (jumlahPrasyaratBelumLulus > 0) {
+                        prasyaratBelumLulus += ", ";
+                    }
+                    prasyaratBelumLulus += prasyarat.getKode() + " - " + prasyarat.getNama();
+                    jumlahPrasyaratBelumLulus++;
+                }
+            }
+
+            if (jumlahPrasyaratBelumLulus == 0) {
+                daftarMKYangBisaDiambil[jumlahBisaDiambil] = mk;
+                jumlahBisaDiambil++;
+                totalSKS += mk.getSks();
+            } else {
+                daftarMKYangBelumBisaDiambil[jumlahBelumBisaDiambil] = mk;
+                alasan[jumlahBelumBisaDiambil] = prasyaratBelumLulus;
+                jumlahBelumBisaDiambil++;
             }
         }
 
-        if (jumlahPrasyaratBelumLulus == 0) {
-            daftarMKYangBisaDiambil[jumlahBisaDiambil] = mk;
-            jumlahBisaDiambil++;
-            totalSKS += mk.getSks();
-        } else {
-            daftarMKYangBelumBisaDiambil[jumlahBelumBisaDiambil] = mk;
-            alasan[jumlahBelumBisaDiambil] = prasyaratBelumLulus;
-            jumlahBelumBisaDiambil++;
-        }
-    }
-        // Tampilkan daftar MK yang bisa diambil beserta SKS
         System.out.println("\nREKOMENDASI MATA KULIAH KRS");
         System.out.println("Semester berikutnya: " + semesterBerikutnya);
         System.out.println("\nMATA KULIAH BISA DIAMBIL:");
         if (jumlahBisaDiambil == 0) {
             System.out.println("  Tidak ada mata kuliah yang bisa diambil.");
-        }else{
+        } else {
             for (int indeksBisaDiambil = 0; indeksBisaDiambil < jumlahBisaDiambil; indeksBisaDiambil++) {
                 MataKuliah mataKuliahBisa = daftarMKYangBisaDiambil[indeksBisaDiambil];
                 System.out.println((indeksBisaDiambil + 1) + ". " + mataKuliahBisa.getKode()
@@ -89,8 +84,6 @@ public class RekomendasiKRS {
             }
         }
 
-        // Tampilkan daftar MK yang belum bisa diambil
-        // beserta prasyarat yang belum lulus
         System.out.println("\nMATA KULIAH BELUM BISA DIAMBIL:");
         if (jumlahBelumBisaDiambil == 0) {
             System.out.println("  Tidak ada mata kuliah yang terhalang prasyarat.");

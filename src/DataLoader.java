@@ -5,7 +5,7 @@ import java.io.IOException;
 
 public class DataLoader {
 
-    
+
     private static int hitungBaris(String path) throws IOException {
         int jumlah = 0;
 
@@ -23,7 +23,7 @@ public class DataLoader {
         return jumlah;
     }
 
-    
+
     public static MataKuliah[] loadMataKuliah(String path)
             throws IOException {
 
@@ -58,7 +58,7 @@ public class DataLoader {
         return daftar;
     }
 
-    
+
     public static String[][] loadPrasyarat(String path)
             throws IOException {
 
@@ -86,7 +86,7 @@ public class DataLoader {
         return daftar;
     }
 
-    
+
     public static Mahasiswa loadMahasiswa(String path)
             throws IOException {
 

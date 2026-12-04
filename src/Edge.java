@@ -7,5 +7,4 @@ public class Edge {
         this.next = null;
     }
 
-    // Tambahkan method lain jika diperlukan
 }

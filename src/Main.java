@@ -5,35 +5,29 @@ public class Main {
 
         try (Scanner input = new Scanner(System.in)) {
 
-            // Membaca data mata kuliah
             MataKuliah[] daftarMK =
                 DataLoader.loadMataKuliah("data/matakuliah.csv");
 
             System.out.println("Jumlah mata kuliah yang berhasil dibaca: "
                 + daftarMK.length);
 
-            // Membaca data prasyarat
             String[][] daftarPrasyarat =
                 DataLoader.loadPrasyarat("data/prasyarat.csv");
 
             System.out.println("Jumlah prasyarat yang berhasil dibaca: "
                 + daftarPrasyarat.length);
 
-            // Membuat Graph
             Graph graph = new Graph(daftarMK.length);
 
-            // Memasukkan mata kuliah sebagai vertex
             for (int i = 0; i < daftarMK.length; i++) {
                 graph.addVertex(daftarMK[i]);
             }
 
-            // Memasukkan hubungan prasyarat sebagai edge
             for (int i = 0; i < daftarPrasyarat.length; i++) {
                 String[] p = daftarPrasyarat[i];
                 graph.addEdge(p[1], p[0]);
             }
 
-            // Menu pemilihan mahasiswa
             while (true) {
                 System.out.println("\n================================");
                 System.out.println("     SIMULASI KRS MAHASISWA");
@@ -69,11 +63,9 @@ public class Main {
                         continue;
                 }
 
-                // Membaca data mahasiswa
                 Mahasiswa mahasiswa =
                     DataLoader.loadMahasiswa(fileMahasiswa);
 
-                // Menampilkan rekomendasi KRS
                 RekomendasiKRS.tampilkanRekomendasi(graph, mahasiswa);
             }
 

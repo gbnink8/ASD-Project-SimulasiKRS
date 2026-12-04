@@ -7,5 +7,4 @@ public class Vertex {
         this.firstEdge = null;
     }
 
-    // Tambahkan method lain jika diperlukan
 }
