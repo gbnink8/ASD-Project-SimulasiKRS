@@ -42,7 +42,7 @@ public class RekomendasiKRS {
             }
 
         // Cek apakah seluruh prasyarat sudah lulus
-        MataKuliah[] daftarPrasyarat = graph.getPrasyarat(mk.getKode());
+        MataKuliah[] daftarPrasyarat = graph.getSemuaPrasyarat(mk.getKode());
         if (daftarPrasyarat == null){
             System.out.println("Daftar prasyarat  " + mk.getKode() + " belum tersedia.");
             return;

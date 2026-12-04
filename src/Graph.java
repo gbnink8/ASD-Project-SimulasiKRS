@@ -40,6 +40,69 @@ public class Graph {
         asal.firstEdge = edgeBaru;
     }
 
+        // Mengambil seluruh prasyarat langsung dan tidak langsung
+    public MataKuliah[] getSemuaPrasyarat(String kodeMK) {
+        Vertex awal = findVertex(kodeMK);
+
+        if (awal == null) {
+            return new MataKuliah[0];
+        }
+
+        boolean[] visited = new boolean[jumlahVertex];
+        MataKuliah[] sementara = new MataKuliah[jumlahVertex];
+
+        int jumlah = dfsPrasyarat(awal, visited, sementara, 0);
+
+        MataKuliah[] hasil = new MataKuliah[jumlah];
+
+        for (int i = 0; i < jumlah; i++) {
+            hasil[i] = sementara[i];
+        }
+
+        return hasil;
+    }
+
+    // Menelusuri rantai prasyarat menggunakan DFS
+    private int dfsPrasyarat(Vertex vertex, boolean[] visited,
+                            MataKuliah[] hasil, int jumlah) {
+
+        // Tandai vertex saat ini sudah dikunjungi
+        for (int i = 0; i < jumlahVertex; i++) {
+            if (vertices[i] == vertex) {
+                visited[i] = true;
+                break;
+            }
+        }
+
+        Edge current = vertex.firstEdge;
+
+        while (current != null) {
+            Vertex tujuan = current.tujuan;
+
+            for (int i = 0; i < jumlahVertex; i++) {
+                if (vertices[i] == tujuan && !visited[i]) {
+
+                    visited[i] = true;
+
+                    // Telusuri prasyarat lebih dalam
+                    jumlah = dfsPrasyarat(
+                        tujuan, visited, hasil, jumlah
+                    );
+
+                    // Simpan mata kuliah prasyarat
+                    hasil[jumlah] = tujuan.mataKuliah;
+                    jumlah++;
+
+                    break;
+                }
+            }
+
+            current = current.next;
+        }
+
+        return jumlah;
+    }
+
     public MataKuliah[] getPrasyarat(String kodeMK) {
         Vertex vertex = findVertex(kodeMK);
 
